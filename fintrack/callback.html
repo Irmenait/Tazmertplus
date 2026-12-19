@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!--
+  Fintrack return page. Enable Banking only accepts https return addresses, so the bank sends the
+  browser here with ?code=…&state=…, and this page hands those to the Fintrack app (fintrack://callback).
+  Nothing is stored or sent anywhere else: the code is useless without the private key kept in the app.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Retour vers Fintrack</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f5f7; color: #17181c;
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { background: #fff; border-radius: 28px; padding: 32px 28px; max-width: 360px; margin: 24px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { margin: 0 0 24px; color: #5b5f6b; }
+  a { display: block; text-align: center; background: #17181c; color: #fff; text-decoration: none;
+      padding: 14px 20px; border-radius: 999px; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Autorisation reçue</h1>
+  <p id="msg">Retour vers Fintrack… Si l'app ne s'ouvre pas, touche le bouton.</p>
+  <a id="back" href="#">Revenir dans Fintrack</a>
+</main>
+<script>
+  // intent:// opens the app directly in Chrome on Android; fintrack:// is the plain form for other browsers.
+  var query = location.search;
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var target = isAndroid
+    ? "intent://callback" + query + "#Intent;scheme=fintrack;package=com.fintrack.app;end"
+    : "fintrack://callback" + query;
+  document.getElementById("back").href = target;
+  if (query) location.replace(target);
+  else document.getElementById("msg").textContent = "Aucune autorisation dans cette adresse. Recommence depuis l'app.";
+</script>
+</body>
+</html>
