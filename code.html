@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ton code Premium · Sehaty track</title>
+  <meta name="description" content="Active ton code Sehaty track Premium en un geste.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.png" alt="Logo Sehaty track">
+    <h1>Ton code Premium</h1>
+    <p class="lead">On t'a envoyé un code Sehaty track Premium. Ouvre-le dans l'application : il sera déjà rempli, il ne restera qu'à toucher « Activer ».</p>
+  </header>
+
+  <section class="card">
+    <h2>Activer le code</h2>
+    <p><a id="open" class="button" href="#">Ouvrir dans Sehaty track</a></p>
+    <p>Pas encore l'application ? <a id="store" href="https://play.google.com/store/apps/details?id=com.sehatytrack.app">Installe Sehaty track sur Google Play</a>, puis reviens sur ce lien.</p>
+    <p id="manual">Sinon, dans l'application : Profil › Premium › J'ai un code, avec le code <strong id="code"></strong>.</p>
+    <p id="nocode" hidden>Ce lien ne contient pas de code valide. Demande à la personne qui te l'a envoyé de le renvoyer.</p>
+  </section>
+
+  <footer>
+    <a href="index.html">Accueil</a> · <a href="confidentialite.html">Confidentialité</a> · © 2026 Sehaty track
+  </footer>
+</main>
+<script>
+  (function () {
+    // Same rule as the app: letters and digits that can't be mistaken (no 0/O, 1/I/L), "TZM" optional.
+    var raw = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (raw.length === 11 && raw.indexOf('TZM') === 0) raw = raw.slice(3);
+    var open = document.getElementById('open');
+    if (!/^[2-9A-HJKMNP-Z]{8}$/.test(raw)) {
+      document.getElementById('manual').hidden = true;
+      document.getElementById('nocode').hidden = false;
+      open.hidden = true;
+      return;
+    }
+    var code = 'TZM-' + raw.slice(0, 4) + '-' + raw.slice(4);
+    document.getElementById('code').textContent = code;
+    var store = 'https://play.google.com/store/apps/details?id=com.sehatytrack.app';
+    // Android: the app's own scheme, with the store when it isn't installed.
+    var intent = 'intent://code?c=' + code + '#Intent;scheme=sehatytrack;package=com.sehatytrack.app;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+    open.href = intent;
+    if (/android/i.test(navigator.userAgent)) {
+      // One try on arrival; the button stays for a second one.
+      setTimeout(function () { location.href = intent; }, 400);
+    }
+  })();
+</script>
+</body>
+</html>
