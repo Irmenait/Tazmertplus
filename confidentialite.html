@@ -12,7 +12,7 @@
 <main>
   <header>
     <h1>Politique de confidentialité</h1>
-    <p class="lead">Application Android Sehaty track (anciennement Tazmert Plus) — dernière mise à jour : 13 novembre 2026</p>
+    <p class="lead">Application Android Sehaty track (anciennement Tazmert Plus) — dernière mise à jour : 23 décembre 2026</p>
   </header>
 
   <section class="card">
@@ -30,7 +30,7 @@
     <h2>Données que vous saisissez</h2>
     <p>
       Profil (pseudo, adresse e-mail, pays, sexe, âge, taille, niveau d'activité, objectif, poids cible), pesées et
-      composition corporelle, repas et aliments, eau, activités, repas enregistrés, préférences de l'application.
+      composition corporelle, repas et aliments, eau, activités, repas enregistrés, préférences de l'application (dont les allergies et les aliments à éviter que vous indiquez).
       Ces informations servent uniquement à calculer vos objectifs et à afficher votre suivi. Elles sont stockées
       sur votre téléphone (et dans votre sauvegarde Google Drive si vous êtes connecté). Votre adresse e-mail n'est ni
       envoyée à l'éditeur ni montrée aux autres membres ; votre pseudo et votre pays figurent au registre des membres
@@ -102,11 +102,14 @@
       peut supprimer une publication signalée et retirer à un membre la possibilité d'y publier.
     </p>
     <p>
-      <strong>Être trouvé pour une invitation</strong> : une fois connecté à la communauté, votre nom (celui de votre compte Google)
+      <strong>Être trouvé pour une invitation</strong> : si vous l'acceptez quand l'application vous le demande, votre nom (celui de votre compte Google)
       figure dans un annuaire des membres, pour que les autres puissent vous chercher par votre nom et vous inviter dans leur cercle.
       Seul le nom y est enregistré (pas votre adresse e-mail ni vos données de santé), et une recherche ne renvoie que quelques noms
-      à la fois. Vous pouvez en sortir à tout moment (Communauté › Membres › Inviter : « Les autres membres peuvent me trouver par mon
-      nom »). Une invitation indique le cercle et qui vous invite ; elle disparaît quand vous l'acceptez ou la refusez.
+      à la fois. Vous pouvez en sortir à tout moment (Communauté › Membres › Inviter quelqu'un par son nom). Une invitation indique le cercle et qui vous invite ; elle disparaît quand vous l'acceptez ou la refusez.
+    </p>
+    <p>
+      <strong>Visage dessiné</strong> : vous pouvez choisir un visage dessiné (teint, coiffure ou voile, couleur) à la place de votre initiale.
+      C'est facultatif, l'application ne le devine jamais, et seuls les membres de vos cercles le voient.
     </p>
     <p>
       Rien n'est partagé automatiquement : seul ce que vous choisissez de publier est envoyé, à savoir un repas (nom, aliments,
@@ -114,7 +117,7 @@
       (calories et macronutriments face à vos objectifs, eau, pas, séances), l'image d'un graphique de votre Évolution (courbe de poids,
       calories, mensurations, progression d'un exercice, objectifs) avec la ligne qui le résume, un texte libre, une photo si vous en ajoutez
       une, dans une publication ou dans un message (réduite avant l'envoi),
-      vos réactions, commentaires, messages de discussion (et les réponses qui les citent), les messages privés envoyés avant novembre 2026 entre membres d'un cercle, qui ne peuvent plus en recevoir de nouveaux (lisibles uniquement par vous et leur destinataire, pas même par le créateur du cercle), votre score dans les défis auxquels vous participez (un nombre de jours réussis, calculé sur votre téléphone), ainsi que le pseudo choisi pour le cercle. Votre profil et votre adresse e-mail
+      vos réactions, commentaires, messages de discussion (et les réponses qui les citent), les messages privés envoyés avant novembre 2026 entre membres d'un cercle, qui ne peuvent plus en recevoir de nouveaux (lisibles uniquement par vous et leur destinataire, pas même par le créateur du cercle), votre score dans les défis auxquels vous participez (un nombre de jours réussis, ou un total de pas ou de répétitions, calculé sur votre téléphone), ainsi que le pseudo choisi pour le cercle. Votre profil et votre adresse e-mail
       ne sont jamais montrés aux autres membres ; votre poids ne l'est que si vous le partagez vous-même (option « Inclure mon poids »
       d'une journée ou de vos objectifs, ou graphique de votre courbe de poids).
     </p>
@@ -197,9 +200,9 @@
     <table>
       <tr class="head"><th>Service</th><th>Ce qui est envoyé</th><th>Quand</th></tr>
       <tr><td>Open Food Facts</td><td>Le texte recherché ou le code-barres scanné (rien qui vous identifie).</td><td>Recherche d'un produit du commerce.</td></tr>
-      <tr><td>Le service d'IA que vous choisissez : Google (Gemini), Anthropic (Claude), Mistral AI, Ollama (Ollama Cloud), OpenRouter (modèles gratuits) ou Groq</td><td>Coach et bilans : un résumé chiffré de votre profil (sexe, âge, taille, poids, objectifs), de vos repas, pesées, mensurations, activités, séances d'entraînement, de votre sommeil (si vous l'avez autorisé), de votre jeûne intermittent (si vous le suivez), de vos questions et, si vous le remplissez, du texte « Mon quotidien et mes contraintes ». Scan : la photo du plat ou de l'étiquette et l'indication éventuelle. « Dicter un repas » : le texte de votre description (dictée ou écrite), sans enregistrement audio.</td><td>Si vous avez saisi <strong>votre propre clé API</strong> et utilisez le coach, le scan photo ou « Dicter un repas » ; ou, avec le Premium et sans clé personnelle, par l'intermédiaire du serveur de Sehaty track, qui transmet la demande à <strong>Mistral AI</strong>, à un modèle gratuit d'<strong>OpenRouter</strong> ou à <strong>Groq</strong>, ou en secours à <strong>Google (Gemini)</strong> ou à <strong>Ollama</strong> (le serveur ne conserve ni vos questions ni les réponses, seulement le nombre de demandes du jour et les jetons consommés).</td></tr>
-      <tr><td>Firebase (Google)</td><td>Registre des membres : votre identifiant de compte Google, votre pseudo, votre pays, votre date d'inscription et le dernier jour d'utilisation. Notifications : l'identifiant de notification de votre téléphone (Firebase Cloud Messaging), pour vous prévenir à l'instant d'un nouveau message. Aide et support : vos échanges avec l'équipe. Communauté : ce que vous publiez ou écrivez dans vos cercles ; fiche coach, échanges avec un coach et, si vous l'activez, ce que vous partagez avec lui ; statut Premium (et, pour un abonnement, sa formule, sa date de fin et une empreinte du jeton d'achat Google Play) ; compteurs d'utilisation de l'IA incluse dans le Premium.</td><td>Registre : dès l'inscription. Le reste : seulement si vous utilisez la communauté, un coach ou le Premium.</td></tr>
-      <tr><td>Health Connect (Android)</td><td>Rien n'est envoyé à Health Connect : l'application <em>lit</em> vos calories dépensées, vos séances d'exercice et, si vous l'autorisez à part, vos nuits de sommeil. Ces données restent sur votre téléphone ; seul un résumé (séances du jour, durée des dernières nuits) accompagne vos demandes au coach IA.</td><td>Onglet Activité (séances : à votre demande ; sommeil : à l'ouverture de l'onglet, une fois autorisé).</td></tr>
+      <tr><td>Le service d'IA que vous choisissez : Google (Gemini), Anthropic (Claude), Mistral AI, Ollama (Ollama Cloud), OpenRouter (modèles gratuits) ou Groq</td><td>Coach et bilans : un résumé chiffré de votre profil (sexe, âge, taille, poids, objectifs), de vos repas, pesées, mensurations, activités, séances d'entraînement, de votre sommeil (si vous l'avez autorisé), de votre jeûne intermittent (si vous le suivez), de vos allergies et aliments à éviter (si vous les indiquez, aussi pour la création de recettes), de vos questions et, si vous le remplissez, du texte « Mon quotidien et mes contraintes ». Scan : la photo du plat ou de l'étiquette et l'indication éventuelle. « Dicter un repas » : le texte de votre description (dictée ou écrite), sans enregistrement audio.</td><td>Si vous avez saisi <strong>votre propre clé API</strong> et utilisez le coach, le scan photo ou « Dicter un repas » ; ou, avec le Premium et sans clé personnelle, par l'intermédiaire du serveur de Sehaty track, qui transmet la demande à <strong>Mistral AI</strong>, à un modèle gratuit d'<strong>OpenRouter</strong> ou à <strong>Groq</strong>, ou en secours à <strong>Google (Gemini)</strong> ou à <strong>Ollama</strong> (le serveur ne conserve ni vos questions ni les réponses, seulement le nombre de demandes du jour et les jetons consommés). Rien n'est envoyé sans votre accord, demandé dans l'application avant la première demande et retirable à tout moment dans les Réglages.</td></tr>
+      <tr><td>Firebase (Google)</td><td>Registre des membres : votre identifiant de compte Google, votre pseudo, votre pays, votre date d'inscription et le dernier jour d'utilisation. Notifications : l'identifiant de notification de votre téléphone (Firebase Cloud Messaging), pour vous prévenir à l'instant d'un nouveau message. Aide et support : vos échanges avec l'équipe, dont les réponses de l'IA que vous signalez. Communauté : ce que vous publiez ou écrivez dans vos cercles ; fiche coach, échanges avec un coach et, si vous l'activez, ce que vous partagez avec lui ; statut Premium (et, pour un abonnement, sa formule, sa date de fin et une empreinte du jeton d'achat Google Play) ; compteurs d'utilisation de l'IA incluse dans le Premium.</td><td>Registre : dès l'inscription. Le reste : seulement si vous utilisez la communauté, un coach ou le Premium.</td></tr>
+      <tr><td>Health Connect (Android)</td><td>Rien n'est envoyé à Health Connect : l'application <em>lit</em> vos calories dépensées, vos séances d'exercice et, si vous l'autorisez à part, vos nuits de sommeil. Ces données restent sur votre téléphone ; seul un résumé (séances du jour, durée des dernières nuits) accompagne vos demandes au coach IA.</td><td>À l'ouverture de l'onglet Activité, une fois autorisé (séances des 14 derniers jours et sommeil).</td></tr>
     </table>
     <p>
       La table des aliments Ciqual (ANSES) est intégrée à l'application et consultée sans connexion.
